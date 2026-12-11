@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "description": "Remote collection sources. Remote fetching is disabled unless COLLECTOR_ALLOW_REMOTE=true. Only JSON sources are supported: parsing RSS/Atom would require an XML parser dependency, and a hand-rolled regex parser is too fragile to be trustworthy. Each source must return either a bare array of tip objects or an object with a `tips` array.",
+  "sources": []
+}

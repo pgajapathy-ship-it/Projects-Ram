@@ -1,0 +1,876 @@
+{
+  "version": 1,
+  "description": "Curated, hand-written Bitcoin tips. Each entry is attributed to a canonical public reference. Bodies are written to be actionable rather than promotional.",
+  "tips": [
+    {
+      "externalId": "never-share-seed-phrase",
+      "title": "Never share your seed phrase with anyone, ever",
+      "summary": "Your 12 or 24 words ARE your bitcoin. Anyone who has them has your money.",
+      "body": "A BIP-39 seed phrase is not a password you can reset — it is the key material itself. No legitimate wallet vendor, exchange, developer, or support agent will ever ask for it, and anyone who does is stealing from you. Type it only into your own hardware wallet, ideally by restoring on the device itself. If you have ever entered it into a website, a browser extension, or a chat window, treat that wallet as compromised and move the funds to a freshly generated one immediately.",
+      "category": "security",
+      "difficulty": "beginner",
+      "tags": ["seed-phrase", "social-engineering", "phishing"],
+      "source": { "name": "Bitcoin.org — Secure your wallet", "url": "https://bitcoin.org/en/secure-your-wallet" }
+    },
+    {
+      "externalId": "write-seed-on-paper-or-steel",
+      "title": "Back up your seed on paper or steel — never as a photo or a file",
+      "summary": "Digital copies of a seed phrase leak through sync, backups, and malware.",
+      "body": "Write your seed phrase by hand, in order, and store it offline. Photographs end up in camera roll backups; text files end up in cloud sync; screenshots end up in image indexes. For meaningful amounts, stamp the words into a steel plate so the backup survives fire, flood, and physical decay. If you use a passphrase as well, back it up separately from the seed — a single sheet holding both is a single point of failure.",
+      "category": "security",
+      "difficulty": "beginner",
+      "tags": ["seed-phrase", "backup", "steel-backup", "opsec"],
+      "source": { "name": "Bitcoin.org — Secure your wallet", "url": "https://bitcoin.org/en/secure-your-wallet" }
+    },
+    {
+      "externalId": "test-your-backup-before-funding",
+      "title": "Test your backup before you fund the wallet",
+      "summary": "An untested backup is not a backup — restore it once on a spare device first.",
+      "body": "Wipe a spare hardware wallet (or use a fresh one) and restore from your written seed. If the addresses that appear match your funded wallet, your backup is proven to work. Discovering a transcription error while your coins are still recoverable costs nothing; discovering it after a device failure costs everything. Do the same test again whenever you change your backup method.",
+      "category": "wallets",
+      "difficulty": "beginner",
+      "tags": ["backup", "recovery", "testing"],
+      "source": { "name": "Bitcoin.org — Secure your wallet", "url": "https://bitcoin.org/en/secure-your-wallet" }
+    },
+    {
+      "externalId": "verify-receive-address-on-device",
+      "title": "Verify the receive address on the hardware wallet screen",
+      "summary": "Malware can swap a copied address; only the device display is trustworthy.",
+      "body": "Clipboard hijackers watch for anything that looks like a Bitcoin address and silently replace it with the attacker's. Always confirm the address on the hardware wallet's own screen before releasing funds, and compare at least the beginning and the end of the string. If your wallet displays a QR code, scan it rather than copy-pasting, and never trust an address shown only by the host computer.",
+      "category": "security",
+      "difficulty": "beginner",
+      "tags": ["clipboard-malware", "address-verification", "hardware-wallet"],
+      "source": { "name": "Bitcoin.org — Secure your wallet", "url": "https://bitcoin.org/en/secure-your-wallet" }
+    },
+    {
+      "externalId": "buy-hardware-wallet-from-manufacturer",
+      "title": "Buy hardware wallets directly from the manufacturer",
+      "summary": "Resold or auctioned devices can arrive pre-loaded with an attacker's seed.",
+      "body": "A tampered device may come with a pre-filled seed phrase printed on a card, or with firmware modified to leak keys. Buy directly from the vendor, inspect the packaging for signs of resealing, and let the device generate the seed itself — never accept a seed that someone else supplied. If the device arrives with a seed already set up, do not use it.",
+      "category": "scams",
+      "difficulty": "beginner",
+      "tags": ["hardware-wallet", "supply-chain", "tampering"],
+      "source": { "name": "Bitcoin.org — Secure your wallet", "url": "https://bitcoin.org/en/secure-your-wallet" }
+    },
+    {
+      "externalId": "verify-download-signatures",
+      "title": "Verify checksums and signatures before installing wallet software",
+      "summary": "Official-looking downloads are a standard malware delivery route.",
+      "body": "Fetch wallet and node software only from the project's canonical domain, and verify the published SHA-256 checksum and PGP signature before running anything. Search-result advertisements and lookalike domains routinely serve trojanised installers. Bookmark the official download page so you never have to search for it under pressure.",
+      "category": "security",
+      "difficulty": "intermediate",
+      "tags": ["supply-chain", "verification", "pgp"],
+      "source": { "name": "Bitcoin Core — Verify release signatures", "url": "https://github.com/bitcoin/bitcoin/blob/master/doc/release-process.md" }
+    },
+    {
+      "externalId": "avoid-sms-two-factor",
+      "title": "Do not protect exchange accounts with SMS two-factor authentication",
+      "summary": "SIM-swap attacks defeat SMS codes; use an app or a hardware security key.",
+      "body": "Phone numbers can be ported away by an attacker who convinces a carrier with a few personal details, which hands them every SMS code you rely on. Prefer a TOTP authenticator app, and prefer a hardware security key over that. Save the backup codes offline, and remember that exchange accounts should never hold more than you are willing to lose to a platform failure.",
+      "category": "security",
+      "difficulty": "intermediate",
+      "tags": ["2fa", "sim-swap", "account-security"],
+      "source": { "name": "Bitcoin.org — Secure your wallet", "url": "https://bitcoin.org/en/secure-your-wallet" }
+    },
+    {
+      "externalId": "unique-password-per-exchange",
+      "title": "Give every exchange a unique, generated password",
+      "summary": "Credential-stuffing turns one breached site into access to all of them.",
+      "body": "Use a password manager to generate and store a distinct long password for every account, so a breach at one service cannot be replayed elsewhere. Pair it with TOTP two-factor authentication and a dedicated email address that you do not publish. Check your addresses against a breach-notification service periodically.",
+      "category": "security",
+      "difficulty": "beginner",
+      "tags": ["passwords", "password-manager", "account-security"],
+      "source": { "name": "Bitcoin.org — Secure your wallet", "url": "https://bitcoin.org/en/secure-your-wallet" }
+    },
+    {
+      "externalId": "bip39-passphrase-adds-a-factor",
+      "title": "Understand exactly what a BIP-39 passphrase does before relying on it",
+      "summary": "The passphrase creates a different wallet; lose it and your seed alone is not enough.",
+      "body": "A BIP-39 passphrase (sometimes called the 25th word) is combined with your seed phrase to derive an entirely separate wallet. Your seed alone will still restore, but it will restore to an empty wallet — so the passphrase must be backed up too, and it is not stored anywhere on the device. Use a strong passphrase you can reproduce exactly, including capitalisation and spacing, and back it up separately from the seed.",
+      "category": "wallets",
+      "difficulty": "advanced",
+      "tags": ["bip39", "passphrase", "backup"],
+      "source": { "name": "BIP-39: Mnemonic code for generating deterministic keys", "url": "https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki" }
+    },
+    {
+      "externalId": "xpub-plus-one-key-loses-all",
+      "title": "Never publish an extended public key from a wallet you sign with",
+      "summary": "An xpub plus any single child private key reveals the whole wallet.",
+      "body": "Extended public keys let anyone derive every address you will ever use, which destroys your privacy and links all your history together. Worse, if an attacker obtains the xpub together with just one child private key, they can derive the corresponding parent key and take everything. Share watch-only descriptors only when you understand the exposure, and never post an xpub from a wallet whose keys are on a device you spend from.",
+      "category": "privacy",
+      "difficulty": "advanced",
+      "tags": ["xpub", "key-derivation", "bip32"],
+      "source": { "name": "BIP-32: Hierarchical Deterministic Wallets", "url": "https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki" }
+    },
+    {
+      "externalId": "never-roll-your-own-entropy",
+      "title": "Let the wallet generate your seed — never invent one yourself",
+      "summary": "Human-chosen words and weak randomness are trivially brute-forced.",
+      "body": "Brain wallets built from a memorable phrase have been drained repeatedly because human language has far less entropy than it feels like. Use the device's cryptographically secure random generator. If you want to add entropy yourself, use a documented process on a device designed for it, such as dice rolls entered into a hardware wallet that mixes them with its own randomness.",
+      "category": "security",
+      "difficulty": "intermediate",
+      "tags": ["entropy", "brain-wallet", "randomness"],
+      "source": { "name": "Bitcoin Wiki — Weaknesses", "url": "https://en.bitcoin.it/wiki/Weaknesses" }
+    },
+    {
+      "externalId": "multisig-for-large-holdings",
+      "title": "Use multisignature for large holdings",
+      "summary": "Multisig removes the single point of failure that a lone seed phrase represents.",
+      "body": "A 2-of-3 multisig wallet distributes keys across separate devices, vendors, or locations, so the loss or theft of one key does not lose the funds. Use different hardware vendors to avoid a shared firmware flaw, store the keys geographically apart, and record the wallet descriptor along with each key — modern multisig wallets cannot be recovered from seed words alone. Test the recovery path before committing significant value.",
+      "category": "self-custody",
+      "difficulty": "advanced",
+      "tags": ["multisig", "redundancy", "descriptors"],
+      "source": { "name": "Bitcoin Optech — Multisignature", "url": "https://bitcoinops.org/en/topics/multisignature/" }
+    },
+    {
+      "externalId": "descriptor-backup-is-essential",
+      "title": "Back up your wallet descriptor, not just the seed",
+      "summary": "Descriptor wallets cannot always be rebuilt from seed words alone.",
+      "body": "A descriptor records the derivation paths, script types, and in multisig cases the other public keys and threshold. Without it, restoring seed words in a different wallet may produce addresses that never held your coins. Export the descriptor from your wallet and store it alongside — but separately from — your seed, and confirm you can restore from that combination.",
+      "category": "wallets",
+      "difficulty": "advanced",
+      "tags": ["descriptors", "backup", "bip380"],
+      "source": { "name": "BIP-380: Output Script Descriptors", "url": "https://github.com/bitcoin/bips/blob/master/bip-0380.mediawiki" }
+    },
+    {
+      "externalId": "separate-hot-and-cold",
+      "title": "Keep a small hot wallet and a large cold wallet",
+      "summary": "Spending money should not sit behind the friction of a cold-storage ceremony.",
+      "body": "Holding everything in one place forces a bad trade-off: either you sign every coffee purchase with your cold keys, or you keep the whole balance online. Keep a modest hot wallet for spending and day-to-day use, and hold the bulk in cold storage that you touch rarely. Fund the hot wallet from cold storage as needed, and accept that the hot wallet's balance is exposed.",
+      "category": "self-custody",
+      "difficulty": "intermediate",
+      "tags": ["cold-storage", "hot-wallet", "operational-security"],
+      "source": { "name": "Bitcoin.org — Secure your wallet", "url": "https://bitcoin.org/en/secure-your-wallet" }
+    },
+    {
+      "externalId": "air-gapped-signing-with-psbt",
+      "title": "Use PSBTs to sign on an air-gapped device",
+      "summary": "Partially Signed Bitcoin Transactions let a never-networked device sign safely.",
+      "body": "A PSBT is a standard container for a transaction that still needs signatures. You build the transaction on an online watch-only wallet, transfer the PSBT to an offline signing device by SD card or QR code, sign it there, and carry the signed result back. Because the signing device never touches a network, remote key extraction is off the table. Verify the destination address and amount on the signing device's screen before approving.",
+      "category": "security",
+      "difficulty": "advanced",
+      "tags": ["psbt", "air-gap", "bip174"],
+      "source": { "name": "BIP-174: Partially Signed Bitcoin Transaction Format", "url": "https://github.com/bitcoin/bips/blob/master/bip-0174.mediawiki" }
+    },
+    {
+      "externalId": "not-your-keys-not-your-coins",
+      "title": "If you do not control the keys, you do not control the coins",
+      "summary": "Exchange balances are an IOU, not bitcoin you hold.",
+      "body": "Coins on an exchange sit in a pooled wallet controlled by the exchange, and you hold a database entry. That has failed repeatedly through hacks, insolvency, withdrawal freezes, and fraud. Holding your own keys removes counterparty risk but shifts responsibility for backups onto you — the correct response is to learn the backup process rather than to accept the custody risk.",
+      "category": "self-custody",
+      "difficulty": "beginner",
+      "tags": ["custody", "counterparty-risk", "exchanges"],
+      "source": { "name": "Bitcoin.org — You need to know", "url": "https://bitcoin.org/en/you-need-to-know" }
+    },
+    {
+      "externalId": "withdraw-from-exchanges",
+      "title": "Withdraw to self-custody rather than leaving a balance on an exchange",
+      "summary": "Every day on an exchange is a day of uninsured counterparty exposure.",
+      "body": "Leave on an exchange only what you are actively trading, and withdraw the rest. Test the withdrawal with a small amount first, confirm the address, and keep a record of the transaction. Once funds are in your own wallet, no exchange policy, freeze, or bankruptcy proceeding can reach them.",
+      "category": "self-custody",
+      "difficulty": "beginner",
+      "tags": ["exchanges", "withdrawal", "self-custody"],
+      "source": { "name": "Bitcoin.org — You need to know", "url": "https://bitcoin.org/en/you-need-to-know" }
+    },
+    {
+      "externalId": "etf-is-not-self-custody",
+      "title": "A spot ETF or trust is an IOU, not self-custody",
+      "summary": "Paper exposure does not let you transact without permission.",
+      "body": "A spot ETF gives you shares in a fund that holds bitcoin; you cannot spend it, take delivery without a cumbersome process, or use it outside market hours. The same applies to any exchange balance. If your goal is permissionless, censorship-resistant money, the exposure has to be in keys you control.",
+      "category": "self-custody",
+      "difficulty": "beginner",
+      "tags": ["etf", "custody", "counterparty-risk"],
+      "source": { "name": "Bitcoin.org — You need to know", "url": "https://bitcoin.org/en/you-need-to-know" }
+    },
+    {
+      "externalId": "start-with-a-small-test-transaction",
+      "title": "Send a small test transaction first",
+      "summary": "A tiny test costs almost nothing and catches address and derivation mistakes.",
+      "body": "Before moving a large amount to a new address, new wallet, or unfamiliar flow, send a small amount and confirm it arrives and is spendable. This verifies the address, the network, the derivation path, and your own ability to sign. Only after the test confirms should you send the remainder.",
+      "category": "beginners",
+      "difficulty": "beginner",
+      "tags": ["testing", "address-verification", "safety"],
+      "source": { "name": "Bitcoin.org — You need to know", "url": "https://bitcoin.org/en/you-need-to-know" }
+    },
+    {
+      "externalId": "transactions-are-irreversible",
+      "title": "Bitcoin transactions cannot be reversed",
+      "summary": "There is no chargeback, no support line, and no undo button.",
+      "body": "Once a transaction is confirmed, it is final. A payment sent to a wrong address, a scammer, or a typo is gone permanently, and no third party can intervene. This is why address verification, test transactions, and hardware-wallet screen confirmation matter more here than in systems with chargebacks.",
+      "category": "beginners",
+      "difficulty": "beginner",
+      "tags": ["finality", "mistakes", "risk"],
+      "source": { "name": "Bitcoin.org — You need to know", "url": "https://bitcoin.org/en/you-need-to-know" }
+    },
+    {
+      "externalId": "you-pay-for-weight-not-amount",
+      "title": "You pay fees by transaction weight, not by amount sent",
+      "summary": "A transaction's cost depends on its size in vbytes, not the value moved.",
+      "body": "Fees are calculated as a rate in satoshis per virtual byte multiplied by the transaction's weight. A transaction spending many small inputs is physically larger and therefore more expensive than one spending a single large input — regardless of how much value is transferred. This is why consolidating small UTXOs when fees are low saves money later, and why native SegWit and Taproot outputs are cheaper to spend.",
+      "category": "beginners",
+      "difficulty": "intermediate",
+      "tags": ["fees", "vbytes", "utxo"],
+      "source": { "name": "Bitcoin Wiki — Transaction fees", "url": "https://en.bitcoin.it/wiki/Transaction_fees" }
+    },
+    {
+      "externalId": "understand-confirmations",
+      "title": "Understand what confirmations actually mean",
+      "summary": "One confirmation is usually enough for small amounts; large ones deserve more.",
+      "body": "A transaction in the mempool can still be replaced or dropped, so zero-confirmation acceptance carries risk. Each subsequent block makes reversal exponentially harder because an attacker would need to out-mine the chain from that point. Many merchants accept one confirmation for small purchases and wait for several for large ones. For very large settlements, waiting for six confirmations is a common convention.",
+      "category": "beginners",
+      "difficulty": "intermediate",
+      "tags": ["confirmations", "reorg", "settlement"],
+      "source": { "name": "Bitcoin Wiki — Confirmation", "url": "https://en.bitcoin.it/wiki/Confirmation" }
+    },
+    {
+      "externalId": "address-types-explained",
+      "title": "Know your address types and their prefixes",
+      "summary": "bc1q is native SegWit, bc1p is Taproot, 1 and 3 are the older formats.",
+      "body": "Addresses beginning with 1 are legacy P2PKH; those beginning with 3 are P2SH, which often wrap SegWit or multisig. Native SegWit addresses start with bc1q and Taproot addresses with bc1p. Native SegWit and Taproot are cheaper to spend than legacy formats, so receiving to them reduces future fees. All of these are valid Bitcoin addresses — the prefix tells you the script type, not whether it is trustworthy.",
+      "category": "beginners",
+      "difficulty": "intermediate",
+      "tags": ["addresses", "segwit", "taproot"],
+      "source": { "name": "BIP-84: Derivation scheme for P2WPKH", "url": "https://github.com/bitcoin/bips/blob/master/bip-0084.mediawiki" }
+    },
+    {
+      "externalId": "bitcoin-is-pseudonymous-not-anonymous",
+      "title": "Bitcoin is pseudonymous, not anonymous",
+      "summary": "Every transaction is public forever; identities attach to addresses more easily than people expect.",
+      "body": "The blockchain is a permanent public ledger. Once an address is linked to your identity — through an exchange withdrawal, a public donation page, or an on-chain purchase — a substantial portion of your history can often be reconstructed. Treat on-chain data as public and permanent, and assume any address you have identified yourself with is permanently yours.",
+      "category": "privacy",
+      "difficulty": "beginner",
+      "tags": ["anonymity", "chain-analysis", "privacy-basics"],
+      "source": { "name": "Bitcoin Wiki — Privacy", "url": "https://en.bitcoin.it/wiki/Privacy" }
+    },
+    {
+      "externalId": "never-reuse-addresses",
+      "title": "Never reuse a receiving address",
+      "summary": "Reuse links payments together and publishes your balance and spending patterns.",
+      "body": "An address is single-use by design; wallets generate a new one each time you receive. Reusing one lets anyone who knows a single payment link it to every other payment to that address, and lets them estimate your total holdings and future activity. If a service insists on a fixed address, ask for a new invoice or use a fresh address anyway.",
+      "category": "privacy",
+      "difficulty": "beginner",
+      "tags": ["address-reuse", "privacy-basics"],
+      "source": { "name": "Bitcoin Wiki — Address reuse", "url": "https://en.bitcoin.it/wiki/Address_reuse" }
+    },
+    {
+      "externalId": "avoid-kyc-linking",
+      "title": "Keep identified and private coins in separate wallets",
+      "summary": "Mixing KYC coins with private coins de-anonymises everything in the wallet.",
+      "body": "Coins withdrawn from an identity-verified exchange carry that link. If you send them into a wallet alongside coins acquired privately, a single common-input transaction can associate the whole set. Keep separate wallets for separate provenance, never spend inputs from both in one transaction, and be deliberate about which coins you consolidate.",
+      "category": "privacy",
+      "difficulty": "advanced",
+      "tags": ["kyc", "coin-control", "chain-analysis"],
+      "source": { "name": "Bitcoin Optech — Output linking", "url": "https://bitcoinops.org/en/topics/output-linking/" }
+    },
+    {
+      "externalId": "use-coin-control",
+      "title": "Use coin control to choose which UTXOs you spend",
+      "summary": "Automatic coin selection optimises for fees, not for your privacy.",
+      "body": "Coin control lets you decide which unspent outputs fund a transaction. This matters because combining two outputs in one transaction is publicly visible evidence that they share an owner. Use it to avoid mixing coins of different provenance, to spend whole outputs rather than creating change, and to keep small amounts out of transactions that reveal larger holdings.",
+      "category": "privacy",
+      "difficulty": "advanced",
+      "tags": ["coin-control", "utxo", "coin-selection"],
+      "source": { "name": "Bitcoin Optech — Coin selection", "url": "https://bitcoinops.org/en/topics/coin-selection/" }
+    },
+    {
+      "externalId": "run-your-own-node-for-privacy",
+      "title": "Query your own full node instead of a third-party server",
+      "summary": "Every balance check against someone else's server tells them your addresses.",
+      "body": "Light wallets commonly ask a public server which addresses belong to you, which hands that operator a complete picture of your wallet. Point your wallet at your own full node instead. If you cannot run a node, prefer a wallet using compact block filters, which lets your device determine relevance locally rather than disclosing your addresses.",
+      "category": "nodes",
+      "difficulty": "advanced",
+      "tags": ["full-node", "privacy", "compact-block-filters"],
+      "source": { "name": "BIP-157: Client Side Block Filtering", "url": "https://github.com/bitcoin/bips/blob/master/bip-0157.mediawiki" }
+    },
+    {
+      "externalId": "payjoin-breaks-common-input-heuristic",
+      "title": "Use PayJoin when a merchant supports it",
+      "summary": "PayJoin hides which output was the payment by having the receiver contribute an input.",
+      "body": "The common-input-ownership heuristic assumes every input in a transaction belongs to one person. PayJoin defeats that by having the recipient add their own input and output, so the transaction no longer reveals which output is the payment or how much was spent. It looks like an ordinary payment on-chain, which is exactly the point. Ask merchants and services whether they accept BIP-78 PayJoin.",
+      "category": "privacy",
+      "difficulty": "advanced",
+      "tags": ["payjoin", "bip78", "chain-analysis"],
+      "source": { "name": "BIP-78: PayJoin", "url": "https://github.com/bitcoin/bips/blob/master/bip-0078.mediawiki" }
+    },
+    {
+      "externalId": "coinjoin-collaborative-transactions",
+      "title": "Understand what CoinJoin does and what it costs you",
+      "summary": "CoinJoin breaks the transaction graph, but coordination has its own trust and cost profile.",
+      "body": "CoinJoin combines inputs from several participants into one transaction with equal-value outputs, so an observer cannot tell which output belongs to whom. It is not a mixer that hides your coins from the coordinator, and it costs fees and time. Its privacy benefit is strongest when the resulting outputs are not later merged with your identifiable coins, so pair it with disciplined coin control and avoid re-linking.",
+      "category": "privacy",
+      "difficulty": "advanced",
+      "tags": ["coinjoin", "chain-analysis", "anonymity-set"],
+      "source": { "name": "Bitcoin Optech — CoinJoin", "url": "https://bitcoinops.org/en/topics/coinjoin/" }
+    },
+    {
+      "externalId": "dont-publish-your-balance",
+      "title": "Do not publish your balances, addresses, or transaction ids",
+      "summary": "Publicly tying an address to yourself collapses your privacy permanently.",
+      "body": "Posting a donation address, sharing a transaction link, or bragging about a holding amount permanently attaches your identity to on-chain data. Screenshots of wallet balances reveal your addresses in the corner. If you must publish a payment destination, use a fresh address, and consider a static payment code designed for public reuse.",
+      "category": "privacy",
+      "difficulty": "beginner",
+      "tags": ["opsec", "address-reuse", "social-media"],
+      "source": { "name": "Bitcoin Wiki — Privacy", "url": "https://en.bitcoin.it/wiki/Privacy" }
+    },
+    {
+      "externalId": "silent-payments-static-address",
+      "title": "Consider Silent Payments for a publicly reusable address",
+      "summary": "BIP-352 gives you one static address that produces unique on-chain outputs each time.",
+      "body": "A normal address becomes a privacy liability the moment you publish it twice. Silent Payments let you publish a single static address while each payer still produces a distinct on-chain output that only you can detect and spend. It removes the address-reuse problem without requiring interaction, though wallet support is still growing — check that both sides support it.",
+      "category": "privacy",
+      "difficulty": "advanced",
+      "tags": ["silent-payments", "bip352", "address-reuse"],
+      "source": { "name": "BIP-352: Silent Payments", "url": "https://github.com/bitcoin/bips/blob/master/bip-0352.mediawiki" }
+    },
+    {
+      "externalId": "avoid-address-poisoning",
+      "title": "Watch for address-poisoning transactions in your history",
+      "summary": "Attackers send dust from lookalike addresses hoping you copy the wrong one.",
+      "body": "Address poisoning works by sending a tiny amount from an address whose first and last characters match one you have transacted with, so it appears in your history as a familiar-looking entry. If you later copy that address from your history instead of verifying it, the payment goes to the attacker. Always verify the full address from a trusted source and never select a recipient from transaction history.",
+      "category": "scams",
+      "difficulty": "intermediate",
+      "tags": ["address-poisoning", "dust", "phishing"],
+      "source": { "name": "Bitcoin.org — Scams", "url": "https://bitcoin.org/en/scams" }
+    },
+    {
+      "externalId": "consolidate-when-fees-are-low",
+      "title": "Consolidate small UTXOs when fees are low",
+      "summary": "Merging dust cheaply today prevents expensive inputs tomorrow.",
+      "body": "If your wallet holds many small outputs, spending them later requires a physically large transaction that costs more in fees than the outputs may be worth. Consolidating them during a low-fee period turns many expensive-to-spend outputs into one cheap one. Be aware that consolidation publicly links all the merged outputs to one owner, so do it only within a set of coins that already share the same provenance.",
+      "category": "beginners",
+      "difficulty": "intermediate",
+      "tags": ["utxo", "fees", "consolidation"],
+      "source": { "name": "Bitcoin Optech — Coin selection", "url": "https://bitcoinops.org/en/topics/coin-selection/" }
+    },
+    {
+      "externalId": "batch-payments-to-save-fees",
+      "title": "Batch multiple payments into one transaction",
+      "summary": "One transaction with many outputs costs far less than many transactions.",
+      "body": "If you need to pay several recipients, a single transaction with multiple outputs shares the input and overhead costs across all of them. This is standard practice for businesses paying out withdrawals, and it also reduces the number of separate transactions that can be linked to you. Each additional output adds only a small amount of weight.",
+      "category": "beginners",
+      "difficulty": "intermediate",
+      "tags": ["batching", "fees", "payments"],
+      "source": { "name": "Bitcoin Optech — Payment batching", "url": "https://bitcoinops.org/en/topics/payment-batching/" }
+    },
+    {
+      "externalId": "stuck-transaction-rbf-cpfp",
+      "title": "Fix a stuck transaction with RBF or CPFP",
+      "summary": "Replace-by-fee bumps the payment; child-pays-for-parent rescues it from the receiving side.",
+      "body": "If a transaction is confirming too slowly, a replacement that pays a higher fee can supersede it — but only if the original signalled replaceability. If it did not, and you control an output from it, you can spend that output in a new transaction with a high fee, which incentivises miners to include both together. Check whether your wallet signals RBF before relying on it, and prefer wallets that do.",
+      "category": "beginners",
+      "difficulty": "advanced",
+      "tags": ["rbf", "cpfp", "fees"],
+      "source": { "name": "Bitcoin Optech — Replace by fee", "url": "https://bitcoinops.org/en/topics/replace-by-fee/" }
+    },
+    {
+      "externalId": "estimate-fees-from-mempool",
+      "title": "Estimate fees from the current mempool, not from a fixed number",
+      "summary": "Fee rates move constantly; a rate that worked last week may strand your payment.",
+      "body": "Blocks are found roughly every ten minutes but demand for block space varies widely, so the fee rate needed for timely confirmation changes hour to hour. Check a mempool view of current rates and pick a target based on urgency, not habit. If you are not in a hurry, paying below the current rate and waiting is a legitimate strategy — as long as you signalled replaceability in case you change your mind.",
+      "category": "beginners",
+      "difficulty": "intermediate",
+      "tags": ["fees", "mempool", "fee-estimation"],
+      "source": { "name": "Bitcoin Wiki — Transaction fees", "url": "https://en.bitcoin.it/wiki/Transaction_fees" }
+    },
+    {
+      "externalId": "dont-create-dust-outputs",
+      "title": "Do not create dust outputs",
+      "summary": "Outputs too small to spend economically are a permanent liability.",
+      "body": "An output below the dust threshold costs more in fees to spend than it is worth, and it stays in your wallet forever cluttering your UTXO set. If a payment amount would create dust, either pay more, combine it with another output, or accept that the recipient should add it to a larger payment. Never send tiny amounts to someone as a test without warning them.",
+      "category": "beginners",
+      "difficulty": "intermediate",
+      "tags": ["dust", "utxo", "fees"],
+      "source": { "name": "Bitcoin Wiki — Dust", "url": "https://en.bitcoin.it/wiki/Dust" }
+    },
+    {
+      "externalId": "dollar-cost-averaging",
+      "title": "Consider dollar-cost averaging instead of timing the market",
+      "summary": "Regular fixed purchases remove the impossible task of picking a bottom.",
+      "body": "Bitcoin's price has historically been extremely volatile, and consistently timing entries and exits is not achievable in practice. Buying a fixed amount on a schedule spreads your entry across many prices and removes the emotional pressure to act on short-term moves. Decide the schedule and amount in advance, and stick to them.",
+      "category": "trading-risk",
+      "difficulty": "beginner",
+      "tags": ["dca", "volatility", "strategy"],
+      "source": { "name": "Bitcoin.org — You need to know", "url": "https://bitcoin.org/en/you-need-to-know" }
+    },
+    {
+      "externalId": "only-invest-what-you-can-lose",
+      "title": "Only hold what you can afford to lose entirely",
+      "summary": "Bitcoin can lose most of its value, and self-custody mistakes are unrecoverable.",
+      "body": "Prices have fallen by more than three quarters from prior highs on multiple occasions, and the asset could fail outright. Beyond market risk, self-custody introduces the risk of permanent loss through a mistake that no one can reverse. Never borrow to buy, never use money you need for near-term obligations, and treat the position as speculative capital.",
+      "category": "trading-risk",
+      "difficulty": "beginner",
+      "tags": ["risk-management", "volatility", "position-sizing"],
+      "source": { "name": "Bitcoin.org — You need to know", "url": "https://bitcoin.org/en/you-need-to-know" }
+    },
+    {
+      "externalId": "avoid-leverage",
+      "title": "Avoid leverage and margin trading",
+      "summary": "Leverage converts ordinary volatility into certain liquidation.",
+      "body": "Bitcoin routinely moves several percent in a day. At high leverage, a normal intraday swing is enough to liquidate a position, converting a temporary drawdown into a permanent loss even if your long-term thesis was correct. Leveraged products also carry funding costs and counterparty risk. If you cannot describe the liquidation price and the funding rate, do not open the position.",
+      "category": "trading-risk",
+      "difficulty": "intermediate",
+      "tags": ["leverage", "liquidation", "margin"],
+      "source": { "name": "Bitcoin.org — You need to know", "url": "https://bitcoin.org/en/you-need-to-know" }
+    },
+    {
+      "externalId": "guaranteed-returns-are-fraud",
+      "title": "Treat any guaranteed return on bitcoin as fraud",
+      "summary": "Yield, arbitrage, and staking schemes that promise fixed returns are borrowing your coins.",
+      "body": "Bitcoin does not generate yield on its own. Any service promising a fixed percentage is either lending your coins out at risk, running a Ponzi structure, or planning to disappear with the deposits. The same applies to bots that claim to arbitrage for you, and to anyone who needs your deposit before showing a return. If the return is guaranteed and you cannot identify where it comes from, it is not real.",
+      "category": "scams",
+      "difficulty": "beginner",
+      "tags": ["ponzi", "yield-scams", "fraud"],
+      "source": { "name": "Bitcoin.org — Scams", "url": "https://bitcoin.org/en/scams" }
+    },
+    {
+      "externalId": "beware-giveaway-doubling-scams",
+      "title": "No one is doubling your bitcoin — giveaway scams are always fake",
+      "summary": "Elon, exchanges, and 'promotions' do not send back double what you send.",
+      "body": "These scams use impersonated accounts, deepfaked videos, and hijacked social channels to advertise a promotion where you send bitcoin and receive twice as much back. The first victim sometimes receives a payment funded by later victims, which produces the testimonials that draw in more deposits. There is no such promotion from any legitimate entity, ever.",
+      "category": "scams",
+      "difficulty": "beginner",
+      "tags": ["giveaway-scam", "impersonation", "fraud"],
+      "source": { "name": "Bitcoin.org — Scams", "url": "https://bitcoin.org/en/scams" }
+    },
+    {
+      "externalId": "no-legitimate-support-dms-you",
+      "title": "Real support never messages you first",
+      "summary": "Unsolicited help in DMs, Discord, or Telegram is an attack.",
+      "body": "Scammers monitor public channels for people asking for help, then approach them privately posing as support, moderators, or developers. The goal is to obtain your seed phrase, convince you to install remote-access software, or get you to 'validate' your wallet on a phishing site. Legitimate projects answer in public channels and will never need your seed or remote access to your computer.",
+      "category": "scams",
+      "difficulty": "beginner",
+      "tags": ["social-engineering", "support-scam", "remote-access"],
+      "source": { "name": "Bitcoin.org — Scams", "url": "https://bitcoin.org/en/scams" }
+    },
+    {
+      "externalId": "beware-fake-wallet-apps",
+      "title": "Beware fake wallet apps and browser extensions",
+      "summary": "App stores and extension galleries host lookalike wallets that steal seeds.",
+      "body": "Malicious wallet apps are published under names and logos nearly identical to legitimate ones, and they often have many positive reviews. Install only from the vendor's official download page and verify the publisher. A wallet that asks you to enter an existing seed phrase to 'import' is a red flag in a fresh install — the correct flow generates a new seed on the device.",
+      "category": "scams",
+      "difficulty": "beginner",
+      "tags": ["fake-apps", "browser-extension", "phishing"],
+      "source": { "name": "Bitcoin.org — Secure your wallet", "url": "https://bitcoin.org/en/secure-your-wallet" }
+    },
+    {
+      "externalId": "beware-recovery-scams",
+      "title": "Anyone offering to recover lost bitcoin is almost certainly a scammer",
+      "summary": "A second fraud targeting people already hurt by the first.",
+      "body": "Firms and individuals advertising recovery services for lost keys or stolen funds cannot do what they claim — the cryptography does not permit it. They charge an upfront fee, sometimes ask for your remaining seed or a 'validation' payment, and disappear. The genuine exceptions are extremely narrow and never require you to reveal key material.",
+      "category": "scams",
+      "difficulty": "beginner",
+      "tags": ["recovery-scam", "fraud", "advance-fee"],
+      "source": { "name": "Bitcoin.org — Scams", "url": "https://bitcoin.org/en/scams" }
+    },
+    {
+      "externalId": "verify-before-you-send",
+      "title": "Verify the destination through a second channel before large payments",
+      "summary": "Confirm the address out of band, especially when someone requests payment.",
+      "body": "Business email compromise and chat account takeovers both work by substituting an attacker's address into a legitimate payment request. Confirm any significant destination by voice or a known-good phone number, not by replying to the same channel that sent the request. Compare the full address character by character, and prefer scanning a QR code displayed on the recipient's own device.",
+      "category": "scams",
+      "difficulty": "intermediate",
+      "tags": ["business-email-compromise", "verification", "payments"],
+      "source": { "name": "Bitcoin.org — Scams", "url": "https://bitcoin.org/en/scams" }
+    },
+    {
+      "externalId": "keep-records-for-tax",
+      "title": "Record every acquisition and disposal as it happens",
+      "summary": "Reconstructing years of history from exchange exports is painful and error-prone.",
+      "body": "Most jurisdictions treat bitcoin as property, which means disposals — including spending it, trading it, and converting to another asset — can create a taxable event with a gain or loss. Record the date, amount, price in your local currency, and fees for every acquisition and disposal. Doing this continuously costs minutes; reconstructing it years later during an audit costs far more.",
+      "category": "taxes",
+      "difficulty": "intermediate",
+      "tags": ["taxes", "record-keeping", "cost-basis"],
+      "source": { "name": "Bitcoin Wiki — Tax compliance", "url": "https://en.bitcoin.it/wiki/Tax_compliance" }
+    },
+    {
+      "externalId": "spending-bitcoin-is-a-disposal",
+      "title": "Spending bitcoin is usually a taxable disposal",
+      "summary": "Buying coffee with appreciated coins can create a capital gain.",
+      "body": "In many tax regimes, using bitcoin to purchase goods or services is treated the same as selling it at that moment, which means you realise a gain or loss based on your cost basis. Small-purchase de minimis exemptions exist in some jurisdictions and not others. Keep the records either way, and confirm the treatment in yours with a qualified professional.",
+      "category": "taxes",
+      "difficulty": "advanced",
+      "tags": ["taxes", "capital-gains", "compliance"],
+      "source": { "name": "Bitcoin Wiki — Tax compliance", "url": "https://en.bitcoin.it/wiki/Tax_compliance" }
+    },
+    {
+      "externalId": "cost-basis-method-matters",
+      "title": "Your cost-basis method changes what you owe",
+      "summary": "FIFO, LIFO, and specific identification can produce very different tax outcomes.",
+      "body": "Which coins you are deemed to have sold determines the gain on each disposal. First-in-first-out, last-in-first-out, and specific identification are treated differently depending on jurisdiction, and some allow you to choose per transaction while others mandate a method. Identify which method applies to you before you sell, because the choice can be worth more than the trading fee.",
+      "category": "taxes",
+      "difficulty": "advanced",
+      "tags": ["taxes", "cost-basis", "fifo"],
+      "source": { "name": "Bitcoin Wiki — Tax compliance", "url": "https://en.bitcoin.it/wiki/Tax_compliance" }
+    },
+    {
+      "externalId": "consult-a-professional",
+      "title": "Get jurisdiction-specific advice rather than internet rules of thumb",
+      "summary": "Bitcoin tax treatment differs substantially between countries and changes often.",
+      "body": "Rules vary from full exemption in a few places to punitive treatment in others, and they change with legislation. Advice written for another country can be worse than no advice. Engage an accountant who has handled crypto assets in your jurisdiction, and bring your transaction records with you.",
+      "category": "taxes",
+      "difficulty": "intermediate",
+      "tags": ["taxes", "compliance", "jurisdiction"],
+      "source": { "name": "Bitcoin Wiki — Tax compliance", "url": "https://en.bitcoin.it/wiki/Tax_compliance" }
+    },
+    {
+      "externalId": "run-a-full-node",
+      "title": "Run a full node to verify the rules yourself",
+      "summary": "A node checks every transaction and block against the consensus rules you enforce.",
+      "body": "A full node independently validates the entire chain, so you never have to trust a block explorer, exchange, or wallet provider to tell you the truth about your balance or the supply. It also lets you broadcast your own transactions without revealing them to a third party. Even if you never use it for mining or payments, it is what makes your acceptance of bitcoin rules voluntary rather than delegated.",
+      "category": "nodes",
+      "difficulty": "intermediate",
+      "tags": ["full-node", "verification", "sovereignty"],
+      "source": { "name": "Bitcoin.org — Run a full node", "url": "https://bitcoin.org/en/full-node" }
+    },
+    {
+      "externalId": "prune-instead-of-full-disk",
+      "title": "Prune the chain if you lack disk space",
+      "summary": "A pruned node still validates every rule while discarding old blocks.",
+      "body": "Pruning lets a node validate the full chain and then delete block data it no longer needs, keeping only a small rolling window plus the UTXO set. You still enforce every consensus rule and can validate your own transactions; you simply cannot serve historical blocks to other nodes. It is an excellent option on a laptop or a small server.",
+      "category": "nodes",
+      "difficulty": "intermediate",
+      "tags": ["pruning", "full-node", "disk-space"],
+      "source": { "name": "Bitcoin Core — Reducing memory usage", "url": "https://github.com/bitcoin/bitcoin/blob/master/doc/reduce-memory.md" }
+    },
+    {
+      "externalId": "blocksonly-saves-bandwidth",
+      "title": "Use blocks-only mode on a metered connection",
+      "summary": "Ignoring unconfirmed transaction relay cuts bandwidth dramatically.",
+      "body": "Blocks-only mode tells your node not to relay or request unconfirmed transactions, so it only downloads blocks and their filters. Bandwidth drops substantially, at the cost of not seeing mempool data and not being useful for broadcasting transactions promptly. It is a sensible trade-off on a metered or slow connection.",
+      "category": "nodes",
+      "difficulty": "advanced",
+      "tags": ["blocksonly", "bandwidth", "node-config"],
+      "source": { "name": "Bitcoin Core — Reducing memory usage", "url": "https://github.com/bitcoin/bitcoin/blob/master/doc/reduce-memory.md" }
+    },
+    {
+      "externalId": "route-node-traffic-through-tor",
+      "title": "Route your node's traffic through Tor",
+      "summary": "It hides your IP from peers while still letting you validate the chain.",
+      "body": "Running a node exposes your IP address to the peers you connect to, which can reveal that you operate one and potentially link your transactions to that address. Configuring Tor in Bitcoin Core routes peer connections through the network and lets you reach hidden-service peers. If you do not want inbound connections at all, you can disable listening and still validate fully.",
+      "category": "nodes",
+      "difficulty": "advanced",
+      "tags": ["tor", "privacy", "node-config"],
+      "source": { "name": "Bitcoin Core — Tor guide", "url": "https://github.com/bitcoin/bitcoin/blob/master/doc/tor.md" }
+    },
+    {
+      "externalId": "connect-wallet-to-own-node",
+      "title": "Connect your wallet to your own node",
+      "summary": "A self-hosted backend removes the third-party server from your trust model.",
+      "body": "Once your node is synced, point your desktop or mobile wallet at its RPC or Electrum interface so balance and history queries never leave your network. This closes the most common privacy leak in self-custody and removes the availability risk of a public server disappearing or censoring your queries. Keep the RPC interface bound to localhost or behind an authenticated tunnel — never expose it to the internet.",
+      "category": "nodes",
+      "difficulty": "advanced",
+      "tags": ["rpc", "electrum", "privacy"],
+      "source": { "name": "Bitcoin Core — JSON-RPC interface", "url": "https://github.com/bitcoin/bitcoin/blob/master/doc/JSON-RPC-interface.md" }
+    },
+    {
+      "externalId": "dont-expose-rpc-port",
+      "title": "Never expose your node's RPC port to the internet",
+      "summary": "An open RPC port with weak credentials is a direct path to your wallet.",
+      "body": "The RPC interface is designed for local or tunnelled access, not public exposure. An attacker who reaches it can query your wallet, and if authentication is weak or absent, spend from it. Bind RPC to localhost, use a strong randomly generated rpcpassword or a cookie file, and if remote access is unavoidable, put it behind a VPN or SSH tunnel rather than a port forward.",
+      "category": "nodes",
+      "difficulty": "advanced",
+      "tags": ["rpc", "hardening", "node-config"],
+      "source": { "name": "Bitcoin Core — JSON-RPC interface", "url": "https://github.com/bitcoin/bitcoin/blob/master/doc/JSON-RPC-interface.md" }
+    },
+    {
+      "externalId": "understand-assumevalid",
+      "title": "Understand what assumevalid does before disabling it",
+      "summary": "Core's default skips signature checks before a hardcoded block to speed sync.",
+      "body": "Bitcoin Core ships with an assumevalid block hash, which lets it skip script validation for blocks before that height while still checking proof of work and the chain of hashes. It is a performance optimisation that assumes the developers were honest about that one block, not a consensus change. If you want to validate every signature from genesis, disable it — and expect a much slower initial sync.",
+      "category": "nodes",
+      "difficulty": "advanced",
+      "tags": ["assumevalid", "verification", "node-config"],
+      "source": { "name": "Bitcoin Core — Chain state", "url": "https://github.com/bitcoin/bitcoin/blob/master/doc/JSON-RPC-interface.md" }
+    },
+    {
+      "externalId": "lightning-is-not-for-savings",
+      "title": "Do not treat a Lightning balance as savings",
+      "summary": "Channels are hot wallets with their own failure modes.",
+      "body": "Funds in a Lightning channel are locked in a contract on a device that is usually online, and channel state management introduces risks that on-chain cold storage does not have. Restoring a stale channel backup can be penalised, and force-closing costs on-chain fees. Keep only what you would keep in a hot wallet on Lightning, and hold the rest in cold storage.",
+      "category": "lightning",
+      "difficulty": "intermediate",
+      "tags": ["lightning", "hot-wallet", "risk-management"],
+      "source": { "name": "Bitcoin Wiki — Lightning Network", "url": "https://en.bitcoin.it/wiki/Lightning_Network" }
+    },
+    {
+      "externalId": "lightning-backups-are-different",
+      "title": "Lightning backups are not a normal wallet backup",
+      "summary": "Restoring an old channel state can cost you your funds.",
+      "body": "If you restore a backup of a Lightning node taken at an earlier point and broadcast that stale state, the protocol's penalty mechanism lets your counterparty take the channel balance. Static channel backups avoid this by telling your peer to force-close instead, which returns your funds on-chain after a delay. Never keep a full node backup and restore it months later without understanding the penalty risk.",
+      "category": "lightning",
+      "difficulty": "advanced",
+      "tags": ["lightning", "channel-backup", "penalty"],
+      "source": { "name": "BOLT — Lightning Network Specifications", "url": "https://github.com/lightning/bolts" }
+    },
+    {
+      "externalId": "lightning-needs-inbound-liquidity",
+      "title": "You need inbound liquidity to receive over Lightning",
+      "summary": "Opening a channel lets you send; receiving requires capacity on the other side.",
+      "body": "A newly opened channel gives you outbound capacity, so you can pay others. To receive, someone must have capacity pointing toward you — either through a channel they opened, a purchase of inbound liquidity, or a swap service. This is why a fresh node often cannot receive its first payment. Plan for how you will acquire inbound capacity before relying on Lightning to accept money.",
+      "category": "lightning",
+      "difficulty": "intermediate",
+      "tags": ["lightning", "liquidity", "channels"],
+      "source": { "name": "BOLT — Lightning Network Specifications", "url": "https://github.com/lightning/bolts" }
+    },
+    {
+      "externalId": "custodial-lightning-wallets",
+      "title": "Know whether your Lightning wallet is custodial",
+      "summary": "Many convenient Lightning apps hold your keys for you.",
+      "body": "Some of the smoothest Lightning experiences are custodial: the provider holds the funds and you hold an account balance. That is a counterparty risk identical to leaving coins on an exchange, just faster to use. Check who controls the keys before deciding how much to keep there, and prefer non-custodial wallets when you can manage the liquidity.",
+      "category": "lightning",
+      "difficulty": "intermediate",
+      "tags": ["lightning", "custody", "counterparty-risk"],
+      "source": { "name": "Bitcoin Wiki — Lightning Network", "url": "https://en.bitcoin.it/wiki/Lightning_Network" }
+    },
+    {
+      "externalId": "lightning-fees-and-routing",
+      "title": "Lightning fees are set by the routing path, not by you alone",
+      "summary": "Payments are split across channels and each hop charges a small fee.",
+      "body": "A Lightning payment is routed through several channels, and each hop takes a fee proportional to the amount forwarded plus a small base fee. Fees are typically a fraction of a percent, far below on-chain fees for small amounts. Large payments may be split into multiple parts and take longer, and a payment can fail if no route has enough capacity — in which case no fee is charged.",
+      "category": "lightning",
+      "difficulty": "intermediate",
+      "tags": ["lightning", "routing", "fees"],
+      "source": { "name": "BOLT — Lightning Network Specifications", "url": "https://github.com/lightning/bolts" }
+    },
+    {
+      "externalId": "watchtowers-protect-offline-nodes",
+      "title": "Use a watchtower if your node is often offline",
+      "summary": "A watchtower monitors the chain for you and punishes stale-state broadcasts.",
+      "body": "If your node is offline when a counterparty broadcasts an old channel state, you may miss the window to respond with the penalty transaction. A watchtower watches the chain on your behalf and acts if it sees a revoked commitment, so you do not lose funds merely by being unreachable. Configure one if you run a node on a device that is not always online.",
+      "category": "lightning",
+      "difficulty": "advanced",
+      "tags": ["lightning", "watchtower", "availability"],
+      "source": { "name": "Bitcoin Optech — Watchtowers", "url": "https://bitcoinops.org/en/topics/watchtowers/" }
+    },
+    {
+      "externalId": "lightning-invoices-are-single-use",
+      "title": "Lightning invoices are single-use and expire",
+      "summary": "Do not reuse an invoice, and do not wait too long to pay one.",
+      "body": "An invoice commits to a specific payment hash and amount, and once it is paid it cannot be paid again. Invoices also carry an expiry, after which the route hints and the peer's state may have changed. If a payment fails, request a fresh invoice rather than retrying the same one indefinitely.",
+      "category": "lightning",
+      "difficulty": "beginner",
+      "tags": ["lightning", "invoices", "payments"],
+      "source": { "name": "BOLT-11: Invoice Protocol", "url": "https://github.com/lightning/bolts/blob/master/11-payment-encoding.md" }
+    },
+    {
+      "externalId": "mining-profitability-is-electricity",
+      "title": "Mining profitability is decided by your electricity cost",
+      "summary": "Hardware efficiency matters, but the power rate dominates the outcome.",
+      "body": "Mining revenue is roughly hashrate share multiplied by block subsidy plus fees, while cost is dominated by electricity. An efficient modern ASIC running on expensive residential power will usually lose money, while older hardware on very cheap power can still work. Difficulty adjusts upward as total hashrate grows, so a marginal operation becomes unprofitable over time without cheaper power or newer hardware.",
+      "category": "mining",
+      "difficulty": "intermediate",
+      "tags": ["mining", "profitability", "asics"],
+      "source": { "name": "Bitcoin Wiki — Mining", "url": "https://en.bitcoin.it/wiki/Mining" }
+    },
+    {
+      "externalId": "solo-mining-variance",
+      "title": "Understand solo mining variance before trying it",
+      "summary": "Finding a block alone is a lottery with a very long expected wait.",
+      "body": "Solo mining means you keep the entire block reward if you find a block, but your chance of finding one is proportional to your share of total hashrate. A small miner may wait years or never succeed, even though the expected value is comparable to pool mining. Some pools offer solo-style payouts that reduce variance without taking custody of the reward.",
+      "category": "mining",
+      "difficulty": "advanced",
+      "tags": ["mining", "solo-mining", "variance"],
+      "source": { "name": "Bitcoin Wiki — Mining", "url": "https://en.bitcoin.it/wiki/Mining" }
+    },
+    {
+      "externalId": "choose-pool-payout-carefully",
+      "title": "Check how your mining pool pays out before committing hashrate",
+      "summary": "Payout schemes and custody arrangements differ in risk and predictability.",
+      "body": "Pools use different payout schemes: some pay only when the pool finds a block, others pay a steady rate in exchange for a fee that absorbs variance, and some pay in a token or via a custodial account. Paying out directly to an address you control, with a transparent fee structure, avoids adding a second counterparty to your mining income. Read the payout terms rather than assuming they are equivalent.",
+      "category": "mining",
+      "difficulty": "advanced",
+      "tags": ["mining", "pools", "payouts"],
+      "source": { "name": "Bitcoin Wiki — Pooled mining", "url": "https://en.bitcoin.it/wiki/Pooled_mining" }
+    },
+    {
+      "externalId": "mining-heat-and-noise",
+      "title": "Plan for heat and noise before buying mining hardware",
+      "summary": "An ASIC is a space heater with a fan; home siting needs real planning.",
+      "body": "Modern miners draw kilowatts and produce both substantial noise and heat, which makes them unsuitable for most living spaces without modification. Some operators repurpose the heat for a workshop, greenhouse, or hot water, which improves the effective economics. Check your circuit capacity before plugging one in — a single unit can exceed what a standard household circuit supplies.",
+      "category": "mining",
+      "difficulty": "intermediate",
+      "tags": ["mining", "hardware", "power"],
+      "source": { "name": "Bitcoin Wiki — Mining hardware comparison", "url": "https://en.bitcoin.it/wiki/Mining_hardware_comparison" }
+    },
+    {
+      "externalId": "inheritance-planning",
+      "title": "Make a plan for your heirs before you need one",
+      "summary": "Unrecoverable keys are the single largest cause of permanent coin loss.",
+      "body": "If your family cannot access your wallet, the coins are lost as surely as if they had been stolen. Write instructions describing where the backups are, what software and hardware is needed, and the order of steps to recover — without putting the seed phrase itself in a document that a lawyer or executor will read. Consider a multisig arrangement where one key is held by a trusted party, and rehearse the recovery with your heirs while you are available to help.",
+      "category": "self-custody",
+      "difficulty": "advanced",
+      "tags": ["inheritance", "backup", "estate-planning"],
+      "source": { "name": "Bitcoin.org — Secure your wallet", "url": "https://bitcoin.org/en/secure-your-wallet" }
+    },
+    {
+      "externalId": "distribute-backup-locations",
+      "title": "Do not keep every copy of your backup in one place",
+      "summary": "A single fire, flood, or burglary should not destroy all copies.",
+      "body": "Store backups in at least two geographically separate, physically secure locations, and consider a third for large holdings. A home safe protects against theft but not against the house burning down; a bank deposit box protects against fire but introduces access and privacy considerations. Think about which single event could destroy all your copies, and remove that single point of failure.",
+      "category": "self-custody",
+      "difficulty": "intermediate",
+      "tags": ["backup", "redundancy", "physical-security"],
+      "source": { "name": "Bitcoin.org — Secure your wallet", "url": "https://bitcoin.org/en/secure-your-wallet" }
+    },
+    {
+      "externalId": "dont-store-seed-in-cloud",
+      "title": "Keep seed phrases out of cloud storage and password managers",
+      "summary": "Syncing a seed to any online service makes it only as safe as that account.",
+      "body": "A seed phrase stored in a notes app, a cloud drive, an email draft, or a password manager is exposed to that provider, to any breach of it, and to anyone who compromises your account. The convenience is real, but the risk profile is that of an online hot wallet rather than a cold backup. If you want the seed available digitally, use hardware designed for it rather than general-purpose software.",
+      "category": "security",
+      "difficulty": "beginner",
+      "tags": ["seed-phrase", "cloud", "opsec"],
+      "source": { "name": "Bitcoin.org — Secure your wallet", "url": "https://bitcoin.org/en/secure-your-wallet" }
+    },
+    {
+      "externalId": "dont-photograph-seed",
+      "title": "Never photograph your seed phrase",
+      "summary": "Photos are indexed, synced, and backed up far beyond your device.",
+      "body": "A photograph of a seed phrase typically ends up in a camera roll that syncs to a cloud account, gets included in device backups, and may be scanned by image-recognition systems. Deleting it later does not remove the copies already replicated. If you have already photographed a seed, generate a new wallet and move the funds rather than hoping the deletion was complete.",
+      "category": "security",
+      "difficulty": "beginner",
+      "tags": ["seed-phrase", "opsec", "backup"],
+      "source": { "name": "Bitcoin.org — Secure your wallet", "url": "https://bitcoin.org/en/secure-your-wallet" }
+    },
+    {
+      "externalId": "separate-device-for-large-signing",
+      "title": "Sign large transactions on a dedicated, minimal device",
+      "summary": "The signing environment should have as little attack surface as possible.",
+      "body": "An air-gapped laptop or a dedicated signing device that is never used for browsing, email, or installing software has a drastically smaller attack surface than your daily machine. Use it only for wallet operations, transfer transactions by SD card or QR code, and keep it powered off between uses. This is the practical implementation of the air-gap approach for significant holdings.",
+      "category": "security",
+      "difficulty": "advanced",
+      "tags": ["air-gap", "opsec", "hardware-wallet"],
+      "source": { "name": "BIP-174: Partially Signed Bitcoin Transaction Format", "url": "https://github.com/bitcoin/bips/blob/master/bip-0174.mediawiki" }
+    },
+    {
+      "externalId": "verify-firmware-before-use",
+      "title": "Verify hardware wallet firmware and keep it updated",
+      "summary": "Firmware fixes real vulnerabilities; unverified firmware can be malicious.",
+      "body": "Check that the firmware on your device matches the version published by the manufacturer and has a verifiable signature where supported. Update when a security fix is released, since hardware wallet firmware has historically had vulnerabilities that were patched. If the vendor provides an on-device verification feature, use it rather than trusting the companion app's report.",
+      "category": "security",
+      "difficulty": "intermediate",
+      "tags": ["firmware", "hardware-wallet", "patching"],
+      "source": { "name": "Bitcoin Wiki — Common Vulnerabilities and Exposures", "url": "https://en.bitcoin.it/wiki/Common_Vulnerabilities_and_Exposures" }
+    },
+    {
+      "externalId": "watch-only-wallet-for-monitoring",
+      "title": "Use a watch-only wallet for monitoring",
+      "summary": "You can track balances and build transactions without holding keys online.",
+      "body": "A watch-only wallet imports the public keys or descriptor and can display balances, generate receiving addresses, and construct unsigned transactions — but it cannot sign. Keep it on a networked machine for convenience while the signing keys stay offline. This gives you daily visibility without putting key material near an internet-connected device.",
+      "category": "wallets",
+      "difficulty": "intermediate",
+      "tags": ["watch-only", "descriptors", "workflow"],
+      "source": { "name": "BIP-380: Output Script Descriptors", "url": "https://github.com/bitcoin/bips/blob/master/bip-0380.mediawiki" }
+    },
+    {
+      "externalId": "avoid-browser-wallet-for-large-amounts",
+      "title": "Do not hold large amounts in a browser-extension wallet",
+      "summary": "An extension shares the browser's attack surface and its permissions.",
+      "body": "Browser wallets keep keys in an environment that renders untrusted web content and runs third-party extensions with broad permissions. A malicious update or a compromised page can interact with the wallet far more easily than with a hardware device. Treat extension wallets as hot wallets for small amounts, and move anything significant behind a hardware signer.",
+      "category": "wallets",
+      "difficulty": "intermediate",
+      "tags": ["browser-wallet", "attack-surface", "hot-wallet"],
+      "source": { "name": "Bitcoin.org — Secure your wallet", "url": "https://bitcoin.org/en/secure-your-wallet" }
+    },
+    {
+      "externalId": "verify-wallet-reproducibility",
+      "title": "Prefer wallets that support independent verification",
+      "summary": "Deterministic builds let you confirm the binary matches the source.",
+      "body": "Some wallets publish reproducible builds, meaning anyone can compile the source and confirm it produces the exact binary that was released. This makes it much harder to ship a backdoored version without detection. When choosing between otherwise comparable wallets, a verifiable build process is a meaningful security advantage for the code that handles your keys.",
+      "category": "wallets",
+      "difficulty": "advanced",
+      "tags": ["reproducible-builds", "verification", "wallet-choice"],
+      "source": { "name": "Bitcoin Core — Reproducible builds", "url": "https://github.com/bitcoin/bitcoin/blob/master/doc/release-process.md" }
+    },
+    {
+      "externalId": "dont-share-device-with-others",
+      "title": "Never sign from a device other people can access",
+      "summary": "Physical and account access to the signing device is game over.",
+      "body": "Malware is not the only threat: someone with access to your computer or your unlocked device can install a keylogger, read your wallet, or approve transactions. Use a dedicated device, keep it locked, and remember that a hardware wallet with a PIN of four digits has a small enough space to be brute-forced if an attacker has unlimited physical access — a longer PIN and a passphrase mitigate that.",
+      "category": "security",
+      "difficulty": "intermediate",
+      "tags": ["physical-security", "pin", "opsec"],
+      "source": { "name": "Bitcoin.org — Secure your wallet", "url": "https://bitcoin.org/en/secure-your-wallet" }
+    },
+    {
+      "externalId": "understand-node-counts-and-supply",
+      "title": "Verify supply and rules rather than trusting claims about them",
+      "summary": "Anyone can check the 21 million cap and the issuance schedule with their own node.",
+      "body": "The supply limit and issuance schedule are enforced by the same consensus rules your node validates. Rather than trusting an explorer, an article, or an exchange, you can query your own node for the current block height and issuance and verify the arithmetic yourself. This is the practical meaning of 'don't trust, verify'.",
+      "category": "nodes",
+      "difficulty": "advanced",
+      "tags": ["verification", "supply", "consensus"],
+      "source": { "name": "Bitcoin Core — RPC reference", "url": "https://developer.bitcoin.org/reference/rpc/" }
+    },
+    {
+      "externalId": "learn-the-jargon-before-you-buy",
+      "title": "Learn the vocabulary before you hold anything of value",
+      "summary": "Understanding keys, addresses, and confirmations prevents most beginner losses.",
+      "body": "Most early mistakes come from not knowing the difference between a wallet and an address, between a seed phrase and a password, or between an exchange balance and a self-custodied coin. Spend an hour on a reputable primer before moving meaningful amounts, and never proceed with a step you cannot explain in your own words. Confusion is where money is lost.",
+      "category": "beginners",
+      "difficulty": "beginner",
+      "tags": ["education", "fundamentals", "onboarding"],
+      "source": { "name": "Mastering Bitcoin — Andreas M. Antonopoulos", "url": "https://github.com/bitcoinbook/bitcoinbook" }
+    },
+    {
+      "externalId": "bookmark-official-sites",
+      "title": "Bookmark official sites instead of searching for them",
+      "summary": "Advertisements and typosquats capture people searching under pressure.",
+      "body": "Search engines routinely surface sponsored results that point at convincing clones of wallet and exchange sites. Save the official domain as a bookmark now, while you are calm, and use only that bookmark when you need to act. The same applies to download links and to any URL sent to you by someone else.",
+      "category": "scams",
+      "difficulty": "beginner",
+      "tags": ["phishing", "typosquatting", "opsec"],
+      "source": { "name": "Bitcoin.org — Secure your wallet", "url": "https://bitcoin.org/en/secure-your-wallet" }
+    },
+    {
+      "externalId": "use-hardware-wallet-for-significant-amounts",
+      "title": "Use a hardware wallet once the amount matters to you",
+      "summary": "Keys generated and held on a general-purpose computer are exposed to it.",
+      "body": "A software wallet on a general-purpose computer keeps keys in memory on a machine that browses the web and installs software. A hardware wallet generates and stores keys in a dedicated element and requires physical confirmation for each signature, which removes remote key extraction as an attack path. The threshold is personal, but if losing the balance would change your plans, it is already worth a hardware device.",
+      "category": "security",
+      "difficulty": "beginner",
+      "tags": ["hardware-wallet", "key-storage", "best-practice"],
+      "source": { "name": "Bitcoin.org — Secure your wallet", "url": "https://bitcoin.org/en/secure-your-wallet" }
+    },
+    {
+      "externalId": "recovery-phrase-format-differences",
+      "title": "Restore with the right derivation path or you will see an empty wallet",
+      "summary": "Different wallets use different derivation paths and script types.",
+      "body": "Restoring the same seed phrase in different software can produce a different set of addresses, because wallets may use different derivation paths or script types by default. If your restored wallet shows a zero balance, that usually means the path is wrong, not that the funds are gone. Record the wallet software, script type, and derivation path alongside your backup so you can reproduce the exact wallet later.",
+      "category": "wallets",
+      "difficulty": "advanced",
+      "tags": ["derivation-path", "recovery", "bip44"],
+      "source": { "name": "BIP-44: Multi-Account Hierarchy for Deterministic Wallets", "url": "https://github.com/bitcoin/bips/blob/master/bip-0044.mediawiki" }
+    },
+    {
+      "externalId": "keep-a-recovery-runbook",
+      "title": "Write down the exact steps to recover your wallet",
+      "summary": "Under stress is the worst time to work out a recovery procedure.",
+      "body": "Document which wallet software and version, which hardware device, which derivation path, and which passphrase arrangement you use — and what order the steps go in. Test the documented procedure once. A short, accurate runbook turns a frightening situation into a routine one, and it is the document your heirs will need.",
+      "category": "wallets",
+      "difficulty": "intermediate",
+      "tags": ["recovery", "documentation", "process"],
+      "source": { "name": "Bitcoin.org — Secure your wallet", "url": "https://bitcoin.org/en/secure-your-wallet" }
+    },
+    {
+      "externalId": "watch-for-malicious-updates",
+      "title": "Treat wallet software updates as a security event",
+      "summary": "Supply-chain compromises often arrive through a legitimate-looking update.",
+      "body": "Updates are necessary for security fixes, but they are also how backdoors have been distributed in several notable incidents. Verify the signature of each release before installing, prefer reproducible builds where available, and be suspicious of a sudden update prompt that appears outside the app's normal channel. Never install an update delivered by email or a chat link.",
+      "category": "security",
+      "difficulty": "advanced",
+      "tags": ["supply-chain", "updates", "verification"],
+      "source": { "name": "Bitcoin Wiki — Common Vulnerabilities and Exposures", "url": "https://en.bitcoin.it/wiki/Common_Vulnerabilities_and_Exposures" }
+    },
+    {
+      "externalId": "no-recourse-for-mistakes",
+      "title": "Accept that there is no recourse, and design for it",
+      "summary": "Self-custody has no chargebacks, no insurance, and no help desk.",
+      "body": "The absence of a trusted third party is the feature, and the absence of recourse is its cost. Design your setup so that a single mistake cannot be catastrophic: test with small amounts, keep multiple backups, use multisig for large holdings, and rehearse recovery. Assume that whatever can go wrong eventually will, and make sure the consequences are survivable.",
+      "category": "self-custody",
+      "difficulty": "intermediate",
+      "tags": ["risk-management", "responsibility", "design"],
+      "source": { "name": "Bitcoin.org — You need to know", "url": "https://bitcoin.org/en/you-need-to-know" }
+    }
+  ]
+}

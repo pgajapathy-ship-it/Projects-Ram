@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bitcoin Tips — the best practical advice, curated</title>
+    <meta
+      name="description"
+      content="A curated, searchable collection of the best practical tips about Bitcoin: security, self-custody, privacy, fees, Lightning and scams."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="Bitcoin Tips home">
+          <span class="brand-mark" aria-hidden="true">₿</span>
+          <span class="brand-text">
+            <strong>Bitcoin Tips</strong>
+            <span class="brand-sub" id="brand-sub">curated practical advice</span>
+          </span>
+        </a>
+
+        <form class="search" role="search" id="search-form">
+          <label class="sr-only" for="search-input">Search tips</label>
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input
+            id="search-input"
+            name="q"
+            type="search"
+            placeholder="Search 87 tips — try “seed phrase”, “fees”, “privacy”…"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button type="button" class="search-clear" id="search-clear" hidden aria-label="Clear search">
+            ✕
+          </button>
+        </form>
+
+        <div class="header-actions">
+          <button type="button" class="btn btn-ghost" id="random-btn" title="Show a random tip">
+            <span aria-hidden="true">⚡</span> Surprise me
+          </button>
+          <button type="button" class="btn btn-primary" id="submit-open">
+            Submit a tip
+          </button>
+          <button
+            type="button"
+            class="btn btn-icon"
+            id="theme-toggle"
+            aria-label="Switch colour theme"
+            title="Switch colour theme"
+          >
+            <span aria-hidden="true" id="theme-icon">◐</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="rail" aria-label="Filter by category">
+        <h2 class="rail-title">Categories</h2>
+        <nav id="category-nav" class="category-nav" aria-label="Categories"></nav>
+
+        <h2 class="rail-title rail-title-tags">Popular tags</h2>
+        <div id="tag-cloud" class="tag-cloud" aria-label="Popular tags"></div>
+
+        <div class="rail-stats" id="rail-stats"></div>
+      </aside>
+
+      <main id="main" class="main" tabindex="-1">
+        <div class="toolbar">
+          <div class="toolbar-info">
+            <h1 class="toolbar-title" id="result-title">All tips</h1>
+            <p class="toolbar-meta" id="result-meta" role="status" aria-live="polite"></p>
+          </div>
+          <div class="toolbar-controls">
+            <label class="field-inline">
+              <span>Level</span>
+              <select id="difficulty-select">
+                <option value="">Any</option>
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+              </select>
+            </label>
+            <label class="field-inline">
+              <span>Sort</span>
+              <select id="sort-select">
+                <option value="score">Most helpful</option>
+                <option value="recent">Newest</option>
+                <option value="title">Title A–Z</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div id="active-filters" class="active-filters" hidden></div>
+
+        <div id="tip-list" class="tip-grid" aria-busy="true"></div>
+
+        <nav class="pagination" id="pagination" aria-label="Pagination" hidden>
+          <button type="button" class="btn btn-ghost" id="prev-page">← Previous</button>
+          <span class="pagination-status" id="page-status"></span>
+          <button type="button" class="btn btn-ghost" id="next-page">Next →</button>
+        </nav>
+
+        <div class="empty-state" id="empty-state" hidden>
+          <p class="empty-mark" aria-hidden="true">∅</p>
+          <h2>No tips match those filters</h2>
+          <p>Try a broader search term, or clear the filters to see the whole collection.</p>
+          <button type="button" class="btn btn-primary" id="clear-filters">Clear all filters</button>
+        </div>
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>
+          <strong>Bitcoin Tips</strong> — a curated knowledge base.
+          <span class="muted">Tips are general information, not financial advice.</span>
+        </p>
+        <nav class="footer-links" aria-label="Service links">
+          <a href="/api/v1/tips?limit=5" data-raw>API</a>
+          <a href="/api/v1/openapi.json" data-raw>OpenAPI</a>
+          <a href="/api/v1/stats" data-raw>Stats</a>
+          <a href="/health" data-raw>Health</a>
+        </nav>
+      </div>
+    </footer>
+
+    <div id="modal-root"></div>
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="false"></div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

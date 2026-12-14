@@ -1,0 +1,28 @@
+# Keep the build context small and free of host-specific state.
+node_modules
+dist
+.git
+.gitignore
+*.log
+
+# Local runtime state must never enter the image: the real database is the
+# mounted volume, and a stale local file would shadow the freshly seeded one.
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+
+# Secrets and editor noise
+.env
+.env.*
+.env.local
+.env.*.local
+.idea
+.vscode
+.DS_Store
+Thumbs.db
+
+# Tests and docs are not needed at runtime.
+tests
+*.md
+scripts

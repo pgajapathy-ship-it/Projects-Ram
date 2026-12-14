@@ -438,11 +438,57 @@ Checklist:
 - **Send SIGTERM** for a graceful shutdown: the server stops accepting, drains in-flight
   requests for up to 10 s, then closes the database.
 
-No Dockerfile is included: Docker was not available in the environment this service was built
-in, and shipping an unverified container definition would be worse than shipping none. The
-service needs only a Node 24+ runtime and a writable directory for the database, so a container
-is straightforward — base it on `node:26-slim`, copy `dist/` and `public/`, run
-`node dist/index.js`.
+### Container image
+
+A `Dockerfile` is included and is the recommended deployment path: it pins Node 24 (the
+LTS line that ships a `node:sqlite` whose `DatabaseSync` API this service relies on), builds
+TypeScript in a throwaway stage, and ships only `dist/`, `public/` and the seed corpus in the
+final image — the service has no runtime dependencies, so no `node_modules` are copied.
+
+```bash
+docker build -t bitcoin-tips .
+docker run -p 8787:8787 \
+  -v bitcoin-tips-data:/data \
+  -e NODE_ENV=production \
+  -e DATABASE_PATH=/data/bitcoin-tips.db \
+  bitcoin-tips
+```
+
+The database must live on a **mounted volume** (`/data`). The image itself is read-only at
+runtime; a container-local file would be discarded on every redeploy.
+
+### Deploying to Railway
+
+Railway runs a persistent process with an attached volume — the exact shape this service
+needs. The repository ships `railway.json`, which points the build at the Dockerfile and sets
+the health check to `/health`.
+
+1. **Create the project** — in the Railway dashboard choose *New Project → Deploy from GitHub
+   repo* and select this repository. Railway detects `railway.json` and builds the Dockerfile.
+2. **Attach a volume** — open the service, *Settings → Volumes → New Volume*, and mount it at
+   **`/data`**. This is what makes the corpus and votes survive a redeploy.
+3. **Set the environment variables** — *Variables* tab:
+
+   | Variable | Value |
+   | --- | --- |
+   | `NODE_ENV` | `production` |
+   | `HOST` | `0.0.0.0` |
+   | `DATABASE_PATH` | `/data/bitcoin-tips.db` |
+   | `TRUST_PROXY` | `true` |
+   | `CORS_ORIGINS` | *(optional)* `https://your-frontend.example` if a separate origin serves the UI |
+   | `VOTE_SALT` | *(optional)* a fixed secret so vote de-duplication is stable across restarts |
+
+   `PORT` is injected by Railway; the service reads it automatically. `TRUST_PROXY=true` is
+   correct here because Railway terminates TLS at its edge and is the only route in, which is
+   exactly the condition the flag requires.
+
+4. **Expose the service** — *Settings → Networking → Generate Domain*. Point the health check
+   at `/health`; readiness is at `/ready`.
+5. **Verify** — hit `https://<your-domain>/api/v1/tips` and confirm the corpus loads, and
+   `https://<your-domain>/ready` reports the stored tip count.
+
+Because the UI is served by this same process, no separate frontend host is required: the
+domain Railway generates serves both the browser app and the API on one origin.
 
 ---
 

@@ -45,7 +45,10 @@ export GITHUB_KEY="$KEY"
 # Written with printf so the secret is never interpolated into this file.
 HELPER='!f() { echo username=x-access-token; printf "password=%s\n" "$GITHUB_KEY"; }; f'
 
-if GIT_TERMINAL_PROMPT=0 git -c credential.helper="$HELPER" \
+# `credential.helper=` (empty) resets the inherited helper list. The bundled
+# git ships a system-level helper that blocks waiting for interactive input, and
+# helpers accumulate — so ours must be the ONLY helper consulted.
+if GIT_TERMINAL_PROMPT=0 git -c credential.helper= -c credential.helper="$HELPER" \
      push origin HEAD <"/dev/null" >>"$LOG" 2>&1; then
   log "OK   pushed $(git rev-parse --short HEAD) ($ahead commit(s)) to $upstream"
 else

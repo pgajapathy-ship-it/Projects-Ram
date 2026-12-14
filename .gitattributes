@@ -1,0 +1,17 @@
+# Normalise line endings: store LF in the repository and check out LF everywhere.
+# Without this, Windows checkouts convert to CRLF and every commit reports
+# "LF will be replaced by CRLF" warnings, and cross-platform diffs churn.
+* text=auto eol=lf
+
+# Explicitly binary formats — never touch these bytes.
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.webp binary
+*.woff  binary
+*.woff2 binary
+
+# Shell scripts must keep LF even on Windows checkouts, or they fail to execute.
+*.sh   text eol=lf

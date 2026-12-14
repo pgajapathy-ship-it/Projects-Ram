@@ -1,0 +1,56 @@
+#!/bin/sh
+# post-commit hook: push the current branch to origin after every commit.
+#
+# Design notes
+#  - Never blocks or fails a commit. A push problem (offline, expired token,
+#    remote down) is recorded in .git/autopush.log and the commit still stands.
+#    Auto-pushing is a convenience, not a correctness requirement.
+#  - Never stores the credential. The token is resolved at push time from an
+#    inherited GITHUB_KEY (falling back to the machine environment) and handed
+#    to git through a one-shot credential helper, so it never reaches
+#    .git/config, the remote URL, or the process arguments.
+#  - stdin is closed for the push. A hook inherits the terminal's stdin, and a
+#    credential helper that reads stdin will block the commit forever.
+
+REPO_ROOT=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+LOG="$REPO_ROOT/.git/autopush.log"
+
+log() {
+  printf '%s %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$*" >>"$LOG"
+}
+
+# Skip silently when this branch is not tracking a remote.
+if ! upstream=$(git rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>/dev/null); then
+  exit 0
+fi
+
+# Skip when there is nothing to send (e.g. amending an already-pushed commit).
+ahead=$(git rev-list --count "$upstream..HEAD" 2>/dev/null || echo 0)
+[ "$ahead" = "0" ] && exit 0
+
+KEY="${GITHUB_KEY:-}"
+if [ -z "$KEY" ]; then
+  KEY=$(reg query "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Environment" /v GITHUB_KEY 2>/dev/null \
+        | sed -n 's/.*REG_[A-Z_]*[[:space:]]*//p' | tr -d '\r\n')
+fi
+
+if [ -z "$KEY" ]; then
+  log "SKIP $(git rev-parse --short HEAD): GITHUB_KEY not found in env or machine environment; push manually"
+  exit 0
+fi
+
+export GITHUB_KEY="$KEY"
+
+# The helper reads the variable from the environment when git invokes it.
+# Written with printf so the secret is never interpolated into this file.
+HELPER='!f() { echo username=x-access-token; printf "password=%s\n" "$GITHUB_KEY"; }; f'
+
+if GIT_TERMINAL_PROMPT=0 git -c credential.helper="$HELPER" \
+     push origin HEAD <"/dev/null" >>"$LOG" 2>&1; then
+  log "OK   pushed $(git rev-parse --short HEAD) ($ahead commit(s)) to $upstream"
+else
+  log "FAIL push of $(git rev-parse --short HEAD) to $upstream — run 'git push' manually"
+fi
+
+# Always succeed: a failed auto-push must not look like a failed commit.
+exit 0

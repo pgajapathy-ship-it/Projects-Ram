@@ -85,6 +85,28 @@ curl 'http://127.0.0.1:8787/api/v1/tips?q=seed%20phrase&limit=3'
 | `npm run collect` | Ingest the seed file (and remote sources, if enabled). `--dry-run` validates and rolls back; `--skip-remote` ignores remote feeds. |
 | `npm run db:reset -- --force` | Delete all stored tips, votes and ingest records. Refuses to run without `--force`. |
 | `node scripts/verify-sources.mjs` | Check that every source URL cited in the corpus still resolves. Exits non-zero on a dead reference, so it can gate a release. |
+| `sh scripts/install-git-hooks.sh` | Install the repository's git hooks (see below). |
+
+### Automatic push to GitHub
+
+`scripts/git-hooks/post-commit` pushes the current branch to its upstream after every
+commit, so GitHub stays in sync without a manual `git push`.
+
+```bash
+sh scripts/install-git-hooks.sh   # once per clone — .git/hooks is not versioned
+```
+
+- A failed push **never** blocks or fails the commit. It is recorded in
+  `.git/autopush.log` and the commit stands; auto-push is a convenience, not a
+  correctness requirement.
+- **The credential is never stored.** The hook reads `GITHUB_KEY` from the
+  environment (falling back to the machine environment) and passes it through a
+  one-shot credential helper, so it never reaches `.git/config`, the remote URL,
+  or the process arguments.
+- `credential.helper=` is reset first: some bundled git installations ship a
+  system-level helper that blocks waiting for interactive input, and helpers
+  accumulate, so it would otherwise be consulted before ours and hang.
+- Disable with `rm .git/hooks/post-commit`.
 
 ---
 

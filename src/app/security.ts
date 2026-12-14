@@ -135,9 +135,34 @@ export function createRateLimiter(options: RateLimiterOptions): RateLimiter {
       if (buckets.size >= maxKeys) {
         sweep(now);
         if (buckets.size >= maxKeys) {
-          // Still full: evict the oldest entry to guarantee progress.
-          const oldest = buckets.keys().next();
-          if (!oldest.done) buckets.delete(oldest.value);
+          // Still full: evict a bucket, but never one that is currently over its
+          // limit. That over-limit state is the anti-abuse signal; discarding it
+          // would let a client shed its own block by flooding fresh keys until
+          // the blocked bucket is evicted. Among eligible (not-over-limit)
+          // buckets the soonest-to-expire is the most stale, so it goes first.
+          let evictKey: string | undefined;
+          let evictAt = Number.POSITIVE_INFINITY;
+          for (const [candidateKey, bucket] of buckets) {
+            if (bucket.count > maxRequests) continue;
+            if (bucket.resetAt < evictAt) {
+              evictAt = bucket.resetAt;
+              evictKey = candidateKey;
+            }
+          }
+
+          // Pathological case: every tracked bucket is over its limit. Evict the
+          // soonest-expiring one so the map cannot grow without bound; a genuine
+          // flood is already being rejected by the buckets that remain.
+          if (evictKey === undefined) {
+            for (const [candidateKey, bucket] of buckets) {
+              if (bucket.resetAt < evictAt) {
+                evictAt = bucket.resetAt;
+                evictKey = candidateKey;
+              }
+            }
+          }
+
+          if (evictKey !== undefined) buckets.delete(evictKey);
         }
       }
 

@@ -463,7 +463,9 @@ is straightforward — base it on `node:26-slim`, copy `dist/` and `public/`, ru
 - **Untrusted submissions are never published** — they enter a review queue.
 - **Voter privacy**: client addresses are stored only as salted SHA-256 hashes, never raw.
 - **Rate limiting** with separate read/write budgets, bounded memory, and `retry-after`
-  feedback; probes are exempt.
+  feedback; probes are exempt. When the key space is saturated, eviction drops the most
+  stale bucket but **never one that is currently over its limit**, so a client cannot
+  shed its own block by flooding fresh keys.
 - **Streaming body limits** — an oversized upload is rejected mid-stream and never fully
   buffered.
 - **Path traversal refused.** Static paths are decoded, resolved and containment-checked

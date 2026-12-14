@@ -89,6 +89,30 @@ describe('createRateLimiter', () => {
     }
     assert.ok(limiter.size <= 3, `size was ${limiter.size}`);
   });
+
+  it('does not let a flood of new keys reset an active counter at capacity', () => {
+    // Regression: eviction must drop the most-stale bucket, never a live one.
+    // Before the fix, inserting new keys at capacity deleted the oldest-inserted
+    // bucket, which reset a blocked client's counter and bypassed the limit.
+    const limiter = createRateLimiter({ windowMs: 60_000, maxRequests: 2, maxKeys: 16 });
+
+    // An abusive client exhausts its budget.
+    assert.equal(limiter.check('attacker').allowed, true);
+    assert.equal(limiter.check('attacker').allowed, true);
+    assert.equal(limiter.check('attacker').allowed, false, 'attacker should be blocked');
+
+    // The attacker floods the limiter with fresh keys to force eviction.
+    for (let i = 0; i < 100; i += 1) {
+      limiter.check(`sock-${i}`);
+    }
+
+    // The attacker's counter must survive the eviction storm.
+    assert.equal(
+      limiter.check('attacker').allowed,
+      false,
+      'a flood of new keys must not reset a blocked client',
+    );
+  });
 });
 
 describe('searchParamsToObject', () => {
